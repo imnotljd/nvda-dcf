@@ -56,6 +56,19 @@ SCENARIOS = {
 }
 BASE_SCENARIO = "base"
 
+# --- Terminal-value cross-check ----------------------------------------------
+# The base terminal value keeps the explicit-period WACC (beta 1.81) forever and lets
+# fixed capex/NWC ratios set reinvestment, which works out at ~5% of NOPAT for 3%
+# growth: an implied ~59% return on new capital. The cross-check prices the
+# perpetuity with its own discount rate and an explicit RONIC (reinvestment = g/RONIC).
+MATURE_BETA = 1.0
+TERMINAL_WACC_GRID = [RISK_FREE_RATE + MATURE_BETA * EQUITY_RISK_PREMIUM, 0.10, 0.11, 0.12]
+TERMINAL_RONIC_GRID = [0.15, 0.20, 0.30]
+# The base WACC row and the base-implied RONIC column are appended by run_dcf.py.
+# Margin check: FY2031 margin is still falling 4 points a year; this re-prices the
+# perpetuity with one more year of fade.
+TERMINAL_MARGIN_FADED = 0.48
+
 # --- Sensitivity grid -----------------------------------------------------
 # WACC rows are centred on the computed base WACC: base +/- 1pt, 2pt, 3pt.
 SENS_WACC_OFFSETS = [-0.03, -0.02, -0.01, 0.0, 0.01, 0.02, 0.03]

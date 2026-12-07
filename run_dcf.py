@@ -56,6 +56,16 @@ def main():
     sens = M.sensitivity_table(base_f, waccs, A.SENS_GROWTH, **kw)
     implied = M.implied_wacc(base_f, A.SHARE_PRICE, A.TERMINAL_GROWTH, **kw)
 
+    # ---- terminal-value cross-check: separate perpetuity WACC and explicit RONIC
+    last = base_f.iloc[-1]
+    ronic_base = M.implied_ronic(last, A.TERMINAL_GROWTH, A.TAX_RATE, A.DA_PCT_REVENUE,
+                                 A.CAPEX_PCT_REVENUE, A.NWC_PCT_REVENUE)
+    t_waccs = [*A.TERMINAL_WACC_GRID, wacc]
+    ronics = [*A.TERMINAL_RONIC_GRID, ronic_base]
+    tcheck = M.terminal_check_table(base_f, wacc, A.TERMINAL_GROWTH, t_waccs, ronics, **kw)
+    faded = M.value_with_terminal(base_f, wacc, A.TERMINAL_GROWTH, wacc, ronic_base,
+                                  terminal_margin=A.TERMINAL_MARGIN_FADED, **kw)
+
     # ---- files
     hist_cols = ["revenue", "revenue_growth", "gross_margin", "operating_margin",
                  "effective_tax_rate", "da_pct", "capex_pct", "nwc", "nwc_pct", "fcf"]
@@ -66,6 +76,11 @@ def main():
     sens_out.index = [pct(w) for w in sens_out.index]
     sens_out.columns = [pct(g) for g in sens_out.columns]
     sens_out.round(2).to_csv(OUT / "sensitivity_wacc_g.csv", index_label="WACC \\ g")
+    tc_out = tcheck.copy()
+    tc_out.index = [pct(w) for w in tc_out.index]
+    tc_out.columns = [pct(r) for r in tc_out.columns]
+    tc_out.round(2).to_csv(OUT / "terminal_value_check.csv",
+                           index_label="terminal WACC \\ RONIC")
 
     scen = pd.DataFrame({
         n: {"value_per_share": r["value_per_share"],
@@ -113,6 +128,16 @@ def main():
         print(f"  {n:<5} ${r['value_per_share']:>7.2f}  "
               f"({r['value_per_share'] / A.SHARE_PRICE - 1:+.0%})")
     print("\nSensitivity (value per share, USD)\n" + sens_out.round(0).to_string())
+
+    print(f"\nTerminal-value cross-check (FY27-31 discounted at {pct(wacc)}, "
+          f"g={pct(A.TERMINAL_GROWTH)})")
+    print(f"Base perpetuity reinvests {pct(A.TERMINAL_GROWTH / ronic_base)} of NOPAT "
+          f"-> implied RONIC {pct(ronic_base)}")
+    print("Value per share, USD: terminal WACC (rows) x RONIC (columns)\n"
+          + tc_out.round(0).to_string())
+    print(f"Base terminal pair, margin {pct(A.TERMINAL_MARGIN_FADED)} instead of "
+          f"{pct(last['operating_margin'])}: ${faded:.2f} "
+          f"({faded / A.SHARE_PRICE - 1:+.0%})")
 
 
 if __name__ == "__main__":

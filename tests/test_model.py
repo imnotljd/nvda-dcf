@@ -72,6 +72,23 @@ def test_implied_wacc_recovers_price(hist, kw):
     assert M.value_per_share(f, w, 0.03, **kw)["value_per_share"] == pytest.approx(A.SHARE_PRICE)
 
 
+def test_value_driver_reproduces_base(hist, kw):
+    # Terminal WACC = base WACC and RONIC = the base-implied RONIC must give back
+    # the base value, so the cross-check differs from the base only by its inputs.
+    f = make_forecast(hist)
+    ronic = M.implied_ronic(f.iloc[-1], 0.03, A.TAX_RATE, A.DA_PCT_REVENUE,
+                            A.CAPEX_PCT_REVENUE, A.NWC_PCT_REVENUE)
+    base = M.value_per_share(f, 0.12, 0.03, **kw)["value_per_share"]
+    assert M.value_with_terminal(f, 0.12, 0.03, 0.12, ronic, **kw) == pytest.approx(base)
+
+
+def test_terminal_check_directions(hist, kw):
+    # Lower perpetuity WACC and higher RONIC both raise value.
+    t = M.terminal_check_table(make_forecast(hist), 0.12, 0.03, [0.10, 0.12], [0.15, 0.30], **kw)
+    assert t.loc[0.10, 0.15] > t.loc[0.12, 0.15]
+    assert t.loc[0.12, 0.30] > t.loc[0.12, 0.15]
+
+
 def test_wacc_below_growth_rejected(hist, kw):
     with pytest.raises(ValueError):
         M.value_per_share(make_forecast(hist), 0.03, 0.03, **kw)

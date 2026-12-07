@@ -150,6 +150,60 @@ def value_per_share(
     }
 
 
+def implied_ronic(last: pd.Series, g: float, tax_rate: float, da_pct: float,
+                  capex_pct: float, nwc_pct: float) -> float:
+    """Return on new invested capital implied by the base terminal FCF:
+    growth / reinvestment rate, where reinvestment = NOPAT - FCF in year T+1."""
+    rev_next = last["revenue"] * (1 + g)
+    nopat = rev_next * last["operating_margin"] * (1 - tax_rate)
+    reinvest = nopat - terminal_fcf(last, g, tax_rate, da_pct, capex_pct, nwc_pct)
+    return g / (reinvest / nopat)
+
+
+def value_with_terminal(
+    forecast: pd.DataFrame,
+    discount_rate: float,
+    g: float,
+    terminal_wacc: float,
+    ronic: float,
+    net_cash: float,
+    shares: float,
+    valuation_date: str,
+    tax_rate: float,
+    terminal_margin: float | None = None,
+    **_,
+) -> float:
+    """Per-share value with the terminal value set by the value-driver formula
+    NOPAT_{T+1} x (1 - g / RONIC) / (terminal WACC - g).
+
+    The explicit years and the terminal value are still discounted to today at
+    `discount_rate`; only the perpetuity itself uses `terminal_wacc`. With
+    terminal_wacc = discount_rate and ronic = implied_ronic(...) this reproduces
+    value_per_share exactly."""
+    if terminal_wacc <= g:
+        raise ValueError("terminal WACC must exceed terminal growth")
+    t = discount_periods(forecast.index, valuation_date)
+    df = 1 / (1 + discount_rate) ** t
+    pv_fcf = float((forecast["fcf"] * df).sum())
+
+    last = forecast.iloc[-1]
+    margin = last["operating_margin"] if terminal_margin is None else terminal_margin
+    nopat_next = last["revenue"] * (1 + g) * margin * (1 - tax_rate)
+    tv = nopat_next * (1 - g / ronic) / (terminal_wacc - g)
+    return (pv_fcf + tv * df.iloc[-1] + net_cash) / shares
+
+
+def terminal_check_table(forecast, discount_rate, g, terminal_waccs, ronics, **kw):
+    """Per-share value on a terminal WACC (rows) x RONIC (columns) grid; the explicit
+    forecast and its discount rate are held at the base case."""
+    out = pd.DataFrame(index=pd.Index(terminal_waccs, name="terminal_wacc"),
+                       columns=pd.Index(ronics, name="ronic"), dtype=float)
+    for tw in terminal_waccs:
+        for r in ronics:
+            out.loc[tw, r] = value_with_terminal(forecast, discount_rate, g, tw, r, **kw)
+    return out
+
+
 def sensitivity_table(forecast, waccs, growths, **kw) -> pd.DataFrame:
     """Per-share value on a WACC (rows) x terminal growth (columns) grid."""
     out = pd.DataFrame(index=pd.Index(waccs, name="wacc"),

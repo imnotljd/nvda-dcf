@@ -1,8 +1,8 @@
 # NVIDIA DCF valuation in Python
 
-A five-year unlevered free-cash-flow DCF of NVIDIA (NASDAQ: NVDA) built from the FY2026 10-K, with a WACC × terminal-growth sensitivity table, bear/base/bull scenarios and a reverse DCF.
+A five-year unlevered free-cash-flow DCF of NVIDIA (NASDAQ: NVDA) built from the FY2026 10-K, with a WACC × terminal-growth sensitivity table, bear/base/bull scenarios, a reverse DCF and a terminal-value cross-check.
 
-**Result (valuation date 6 Dec 2026):** base-case value **$148 per share** against a market price of **$138.81** (close, 4 Dec 2026), about **6% upside**. Bear case $64, bull case $221. Holding base-case cash flows fixed, the market price implies a WACC of **13.4%**, against the 12.7% used here.
+**Result (valuation date 6 Dec 2026):** base-case value **$148 per share** against a market price of **$138.81** (close, 4 Dec 2026), about **6% upside**. Bear case $64, bull case $221. Holding base-case cash flows fixed, the market price implies a WACC of **13.4%**, against the 12.7% used here. The base case leans on two terminal-value simplifications that pull in opposite directions; with internally consistent terminal assumptions the value is **$150-184** (see [Terminal-value cross-check](#terminal-value-cross-check)).
 
 ![Sensitivity heatmap](outputs/sensitivity_heatmap.svg)
 
@@ -11,7 +11,7 @@ A five-year unlevered free-cash-flow DCF of NVIDIA (NASDAQ: NVDA) built from the
 ```bash
 pip install -r requirements.txt
 python run_dcf.py      # prints the valuation, writes CSVs and charts (SVG + PNG) to outputs/
-pytest -q              # 8 sanity checks (balance sheet ties, Gordon growth, reverse DCF)
+pytest -q              # 10 sanity checks (balance sheet ties, Gordon growth, reverse DCF, terminal cross-check)
 ```
 
 Every input lives in [`dcf/assumptions.py`](dcf/assumptions.py); change a number and re-run.
@@ -23,6 +23,7 @@ Every input lives in [`dcf/assumptions.py`](dcf/assumptions.py); change a number
 3. **Discounting.** CAPM cost of equity, market-value WACC, Gordon-growth terminal value. Cash flows are discounted from each fiscal year-end back to the valuation date.
 4. **Bridge.** Enterprise value + net cash (FY2026 10-K) ÷ diluted shares.
 5. **Sensitivity.** WACC (base ±3 points) × terminal growth (2-4%), plus scenarios and the implied WACC at the market price.
+6. **Terminal cross-check.** Re-prices the perpetuity with its own discount rate and an explicit return on new invested capital (RONIC), so that reinvestment = growth ÷ RONIC.
 
 ## Key assumptions
 
@@ -54,15 +55,36 @@ PV of FY27-31 FCF $1,246bn + PV of terminal value $2,313bn = EV $3,560bn; + net 
 
 ![Revenue and FCF](outputs/revenue_fcf.svg)
 
+## Terminal-value cross-check
+
+The terminal value is 65% of EV, and the base case makes two simplifications there:
+
+- **Discount rate, conservative:** the 12.7% WACC (beta 1.81) is applied forever, although revenue has stopped growing by FY2031 and a mature company's beta usually sits much closer to 1.
+- **Reinvestment, generous:** fixed capex and working-capital ratios reinvest only 5.1% of NOPAT to grow 3% a year, which implies a **59%** return on new capital in perpetuity.
+
+The table keeps the FY2027-31 cash flows and their 12.7% discounting, and changes only the perpetuity (value per share, USD; g = 3%):
+
+| Terminal WACC \ RONIC | 15% | 20% | 30% | 59% (base-implied) |
+|---|---|---|---|---|
+| 9.3% (beta 1.0) | 176 | 184 | 191 | 199 |
+| 10.0% | 164 | 171 | 178 | 184 |
+| 11.0% (beta ~1.4) | 150 | 156 | 162 | 168 |
+| 12.0% | 139 | 145 | 150 | 155 |
+| 12.7% (base) | 133 | 138 | 143 | **148** |
+
+Correcting only the reinvestment lowers the value to $133-138; correcting only the discount rate raises it to $184-199. Correcting both (terminal WACC 9.3-11%, RONIC 15-20%, still well above the cost of capital) gives **$150-184**, 8-32% above the price. Separately, the operating margin is still falling 4 points a year in FY2031 when the perpetuity freezes it at 52%; one more year of fade (48%) takes the base case to $140.
+
 ## Conclusions
 
-- **The model does not show a large mispricing.** Base case is 6% ($9) above the price; across the sensitivity grid the value runs from $110 to $237. Around the base case, one point of WACC moves value by $13-16 per share, more than that gap.
-- **The discount rate and life after FY2029 matter most.** Terminal value is 65% of EV. The market price is consistent with base-case cash flows at a 13.4% WACC, or with a lower WACC plus a downturn somewhere between the base and bear paths.
-- **The terminal assumptions are not aggressive.** At 12.7% / 3% the terminal value equals 8.4× final-year EBITDA, low for a business still earning 50%+ operating margins.
-- **Main risks behind the bear case:** a digestion phase in AI data-centre capex (two years of falling revenue), margin pressure from custom accelerators, US export controls (Q4 FY2027 guidance excludes China data-centre compute), and governance risk after the CEO's resignation and reinstatement in November 2026.
+- **The verdict depends on the terminal value more than on the forecast.** The base case says roughly fair value ($148, +6%), but only because a 12.7% cost of capital is kept forever. On internally consistent terminal assumptions the model points to modest undervaluation ($150-184), less so if margins keep fading after FY2031.
+- **The low exit multiple is not evidence of conservatism.** The 8.4× final-year EBITDA multiple comes from the high perpetual WACC; the perpetuity's cash flows assume a 59% return on new capital.
+- **The discount rate is the swing factor in both tables.** Around the base case, one point of WACC moves value by $13-16 per share, more than the $9 gap to the price; the market price is consistent with base-case cash flows at a 13.4% WACC.
+- **Main risks behind the bear case ($64):** a digestion phase in AI data-centre capex (two years of falling revenue), margin pressure from custom accelerators, US export controls (Q4 FY2027 guidance excludes China data-centre compute), and governance risk after the CEO's resignation and reinstatement in November 2026.
 
 ## Limitations
 
+- The base terminal value uses the explicit-period WACC and fixed capex/NWC ratios in perpetuity (implied RONIC 59%); the cross-check above shows how much this matters.
+- The forecast ends before margins stabilise: FY2031 is still 4 points below FY2030, but the perpetuity holds 52%.
 - FY2027 is mostly reported but is treated as forecast year 1 so the bridge starts from the audited 10-K balance sheet; FY2027 buybacks are treated as value-neutral.
 - Strategic equity stakes (non-marketable investments) are left out of net cash, a conservative choice.
 - Stock-based compensation is treated as a real cost (EBIT is GAAP), so diluted shares are not grown further.
@@ -79,9 +101,10 @@ PV of FY27-31 FCF $1,246bn + PV of terminal value $2,313bn = EV $3,560bn; + net 
 ```
 data/        10-K extract (CSV)
 dcf/         assumptions.py, model.py, plots.py
-outputs/     generated CSVs and charts
+outputs/     generated CSVs and charts (incl. terminal_value_check.csv)
 tests/       pytest checks
 run_dcf.py   entry point
+pytest.ini   lets `pytest` find the dcf package from the repo root
 ```
 
 *Student project for learning purposes; not investment advice.*
