@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+"http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="345.6pt" viewBox="0 0 648 345.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<defs>
+<style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+</defs>
+<g id="figure_1">
+<g id="patch_1">
+<path d="M 0 345.6 L 648 345.6 L 648 0 L 0 0 z" style="fill: #ffffff"/>
+</g>
+<g id="axes_1">
+<g id="patch_2">
+<path d="M 44.97 322.3 L 637.2 322.3 L 637.2 49.44 L 44.97 49.44 z" style="fill: #ffffff"/>
+</g>
+<g id="patch_3">
+<path d="M 338.09 322.3 L 610.28 322.3 L 610.28 49.44 L 338.09 49.44 z" clip-path="url(#p8f1130b19c)" style="fill: #f4f4f4; stroke: #f4f4f4; stroke-linejoin: miter"/>
+</g>
+<g id="matplotlib.axis_1">
+<g id="xtick_1">
+<g id="text_1">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="93.12" y="332.63">FY22</text>
+</g>
+</g>
+<g id="xtick_2">
+<g id="text_2">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="147.56" y="332.63">FY23</text>
+</g>
+</g>
+<g id="xtick_3">
+<g id="text_3">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="202.00" y="332.63">FY24</text>
+</g>
+</g>
+<g id="xtick_4">
+<g id="text_4">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="256.43" y="332.63">FY25</text>
+</g>
+</g>
+<g id="xtick_5">
+<g id="text_5">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="310.87" y="332.63">FY26</text>
+</g>
+</g>
+<g id="xtick_6">
+<g id="text_6">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="365.31" y="332.63">FY27E</text>
+</g>
+</g>
+<g id="xtick_7">
+<g id="text_7">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="419.75" y="332.63">FY28E</text>
+</g>
+</g>
+<g id="xtick_8">
+<g id="text_8">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="474.18" y="332.63">FY29E</text>
+</g>
+</g>
+<g id="xtick_9">
+<g id="text_9">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="528.62" y="332.63">FY30E</text>
+</g>
+</g>
+<g id="xtick_10">
+<g id="text_10">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="583.06" y="332.63">FY31E</text>
+</g>
+</g>
+</g>
+<g id="matplotlib.axis_2">
+<g id="ytick_1">
+<g id="line2d_11">
+<path d="M 44.97 322.3 L 637.2 322.3" clip-path="url(#p8f1130b19c)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="text_11">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="41.47" y="325.71">0</text>
+</g>
+</g>
+<g id="ytick_2">
+<g id="line2d_13">
+<path d="M 44.97 265.24 L 637.2 265.24" clip-path="url(#p8f1130b19c)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="text_12">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="41.47" y="268.66">200</text>
+</g>
+</g>
+<g id="ytick_3">
+<g id="line2d_15">
+<path d="M 44.97 208.19 L 637.2 208.19" clip-path="url(#p8f1130b19c)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="text_13">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="41.47" y="211.61">400</text>
+</g>
+</g>
+<g id="ytick_4">
+<g id="line2d_17">
+<path d="M 44.97 151.13 L 637.2 151.13" clip-path="url(#p8f1130b19c)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="text_14">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="41.47" y="154.55">600</text>
+</g>
+</g>
+<g id="ytick_5">
+<g id="line2d_19">
+<path d="M 44.97 94.08 L 637.2 94.08" clip-path="url(#p8f1130b19c)" style="fill: none; stroke: #e7e7e7; stroke-width: 0.8; stroke-linecap: square"/>
+</g>
+<g id="text_15">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: end; fill: #666666" x="41.47" y="97.50">800</text>
+</g>
+</g>
+<g id="text_16">
+<text style="font-size: 9.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #666666" x="18.01" y="185.87" transform="rotate(-90 18.01 185.87)">USD bn</text>
+</g>
+</g>
+<g id="patch_4">
+<path d="M 71.89 322.3 L 92.58 322.3 L 92.58 314.62 L 71.89 314.62 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_5">
+<path d="M 126.33 322.3 L 147.02 322.3 L 147.02 314.60 L 126.33 314.60 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_6">
+<path d="M 180.77 322.3 L 201.45 322.3 L 201.45 304.92 L 180.77 304.92 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_7">
+<path d="M 235.20 322.3 L 255.89 322.3 L 255.89 285.07 L 235.20 285.07 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_8">
+<path d="M 289.64 322.3 L 310.33 322.3 L 310.33 260.69 L 289.64 260.69 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_9">
+<path d="M 344.08 322.3 L 364.76 322.3 L 364.76 201.45 L 344.08 201.45 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_10">
+<path d="M 398.52 322.3 L 419.20 322.3 L 419.20 128.94 L 398.52 128.94 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_11">
+<path d="M 452.95 322.3 L 473.64 322.3 L 473.64 90.27 L 452.95 90.27 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_12">
+<path d="M 507.39 322.3 L 528.08 322.3 L 528.08 78.67 L 507.39 78.67 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_13">
+<path d="M 561.83 322.3 L 582.51 322.3 L 582.51 78.67 L 561.83 78.67 z" clip-path="url(#p8f1130b19c)" style="fill: #257de0"/>
+</g>
+<g id="patch_14">
+<path d="M 93.67 322.3 L 114.35 322.3 L 114.35 319.98 L 93.67 319.98 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_15">
+<path d="M 148.10 322.3 L 168.79 322.3 L 168.79 321.21 L 148.10 321.21 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_16">
+<path d="M 202.54 322.3 L 223.23 322.3 L 223.23 314.59 L 202.54 314.59 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_17">
+<path d="M 256.98 322.3 L 277.67 322.3 L 277.67 304.94 L 256.98 304.94 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_18">
+<path d="M 311.42 322.3 L 332.10 322.3 L 332.10 294.72 L 311.42 294.72 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_19">
+<path d="M 365.85 322.3 L 386.54 322.3 L 386.54 266.73 L 365.85 266.73 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_20">
+<path d="M 420.29 322.3 L 440.98 322.3 L 440.98 231.47 L 420.29 231.47 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_21">
+<path d="M 474.73 322.3 L 495.41 322.3 L 495.41 213.94 L 474.73 213.94 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_22">
+<path d="M 529.16 322.3 L 549.85 322.3 L 549.85 212.46 L 529.16 212.46 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_23">
+<path d="M 583.60 322.3 L 604.29 322.3 L 604.29 219.00 L 583.60 219.00 z" clip-path="url(#p8f1130b19c)" style="fill: #f47230"/>
+</g>
+<g id="patch_24">
+<path d="M 44.97 322.3 L 637.2 322.3" style="fill: none; stroke: #c2c2c2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+</g>
+<g id="text_17">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="346.26" y="71.64">Forecast (base case)</text>
+</g>
+<g id="text_18">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #666666" x="44.97" y="41.44">Actuals from 10-K (FCF = operating cash flow - capex); forecast FCF is unlevered</text>
+</g>
+<g id="legend_1">
+<g id="patch_25">
+<path d="M 53.07 64.37 L 71.07 64.37 L 71.07 58.07 L 53.07 58.07 z" style="fill: #257de0"/>
+</g>
+<g id="text_19">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="78.27" y="64.37">Revenue</text>
+</g>
+<g id="patch_26">
+<path d="M 135.47 64.37 L 153.47 64.37 L 153.47 58.07 L 135.47 58.07 z" style="fill: #f47230"/>
+</g>
+<g id="text_20">
+<text style="font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="160.67" y="64.37">Free cash flow</text>
+</g>
+</g>
+</g>
+<g id="text_21">
+<text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', sans-serif; text-anchor: start; fill: #191919" x="38.88" y="16.78">NVIDIA revenue and free cash flow, FY2022 to FY2031E</text>
+</g>
+</g>
+<defs>
+<clipPath id="p8f1130b19c">
+<rect x="44.97" y="49.44" width="592.22" height="272.85"/>
+</clipPath>
+</defs>
+</svg>
